@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#21151b">
+  <title>PIXEL JAZZ BAR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="browser">
+    <div class="browser-title"><span class="window-dots">● ● ●</span><span>PIXEL JAZZ BAR — late night internet</span><span>_ □ ×</span></div>
+    <div class="address-bar"><span>◀</span><span>▶</span><span>↻</span><div>https://pixel-jazz.bar/welcome</div><span>★</span></div>
+    <header class="site-header">
+      <a class="brand" href="#"><span class="brand-mark">♫</span><span>PIXEL JAZZ BAR<small>OPEN LATE, LISTEN CLOSE</small></span></a>
+      <nav><a href="#about">ABOUT</a><a href="#mailboxes">MAILBOX</a><a href="#links">LINKS</a><a href="admin.html">STAFF</a></nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="scene" aria-hidden="true">
+          <div class="window"><i></i><i></i><i></i><div class="rain"></div></div>
+          <div class="lamp"></div>
+          <div class="shelf"><b></b><b></b><b></b><b></b></div>
+          <div class="bartender"><div class="hair"></div><div class="face"></div><div class="body"></div><div class="arm"></div></div>
+          <div class="counter"></div>
+          <div class="stool"></div>
+          <div class="plant">♣</div>
+        </div>
+        <div class="hero-copy">
+          <span class="eyebrow">✦ A LITTLE BAR ON THE INTERNET ✦</span>
+          <h1>오늘 밤,<br><em>무슨 이야기</em>를 들려줄래요?</h1>
+          <p>비 내리는 밤, 재즈가 흐르는 작은 바.<br>편하게 앉아 당신의 이야기를 남겨주세요.</p>
+          <a class="gold-button" href="#mailboxes">문 열고 들어가기 <span>→</span></a>
+        </div>
+        <div class="open-sign"><span>OPEN</span><small>UNTIL THE<br>LAST SONG</small></div>
+      </section>
+
+      <section class="music-strip">
+        <div class="music-label"><span class="equalizer">▮ ▮ ▮</span><span><b>NOW PLAYING</b><small>THE HOUSE JAZZ SESSION</small></span></div>
+        <div class="music-controls"><button id="musicToggle" type="button">▶ PLAY</button><span id="musicGuide">재생 버튼을 눌러 음악을 시작하세요.</span></div>
+        <audio id="bgMusic" preload="none" loop></audio>
+      </section>
+
+      <section id="about" class="intro section-block">
+        <div class="section-heading"><span>01 / THE STORY</span><h2>어서 와요, 오늘은 어떤 하루였나요?</h2></div>
+        <p>여기는 잠깐 쉬어갈 수 있는 작은 재즈바입니다. 바텐더에게 말을 걸듯 편지를 남겨도 좋고, 다른 손님들이 남긴 링크를 구경해도 좋아요. 당신의 이야기는 관리자만 확인할 수 있습니다.</p>
+        <div class="small-note">✦ TAKE A SEAT · TAKE YOUR TIME ✦</div>
+      </section>
+
+      <section id="mailboxes" class="section-block">
+        <div class="section-heading"><span>02 / LEAVE A MESSAGE</span><h2>카운터에 주문을 남겨주세요</h2></div>
+        <div class="mailbox-grid">
+          <article class="mailbox-card">
+            <div class="card-art letter-art">✉</div><span class="tag">PRIVATE LETTER</span>
+            <h3>익명함</h3><p>하고 싶은 이야기, 작은 소식, 익명의 편지를 남겨주세요.</p>
+            <button id="openDaily" class="gold-button" type="button">편지 쓰기 <span>→</span></button>
+          </article>
+          <article class="mailbox-card">
+            <div class="card-art app-art">✦</div><span class="tag">UNICORN REQUEST</span>
+            <h3>유니콘 신청함</h3><p>유니콘 신청과 관련된 내용을 작성해주세요.</p>
+            <button id="openWorry" class="gold-button" type="button">신청하기 <span>→</span></button>
+          </article>
+        </div>
+
+        <section id="dailyForm" class="form-panel" hidden>
+          <div class="form-heading"><span class="tag">PRIVATE LETTER</span><h2>익명 편지</h2><p>남겨주신 편지는 관리자만 확인할 수 있습니다.</p></div>
+          <form id="dailySubmitForm">
+            <label for="dailyMessage">편지 내용</label>
+            <textarea id="dailyMessage" rows="7" maxlength="3000" placeholder="오늘 있었던 일, 하고 싶은 말..." required></textarea>
+            <div class="form-actions"><button class="gold-button" type="submit">편지 보내기</button><button id="cancelDaily" class="quiet-button" type="button">취소</button></div>
+            <p id="dailyResult" class="form-result" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="worryForm" class="form-panel" hidden>
+          <div class="form-heading"><span class="tag">UNICORN REQUEST</span><h2>유니콘 신청</h2><p>신청 항목을 작성해주세요.</p></div>
+          <form id="worrySubmitForm">
+            <label for="unicornNickname">닉네임 @ 서버명</label><input id="unicornNickname" type="text" placeholder="닉네임@서버명" required>
+            <label for="requestType">신청 종류</label><select id="requestType" required><option value="">선택해주세요</option><option>금주</option><option>흙주</option><option>다 주세요!</option></select>
+            <label for="condition1">조건 1</label><input id="condition1" type="text" placeholder="조건 1" required>
+            <label for="condition2">조건 2</label><input id="condition2" type="text" placeholder="조건 2" required>
+            <label for="condition3">조건 3</label><input id="condition3" type="text" placeholder="조건 3" required>
+            <label for="hiddenCondition">히든 조건</label><textarea id="hiddenCondition" rows="4" placeholder="히든 조건" required></textarea>
+            <div class="form-actions"><button class="gold-button" type="submit">신청 보내기</button><button id="cancelWorry" class="quiet-button" type="button">취소</button></div>
+            <p id="worryResult" class="form-result" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+
+      <section id="links" class="section-block">
+        <div class="section-heading"><span>03 / GUEST BOOKMARKS</span><h2>바에 놓인 작은 안내판</h2></div>
+        <div class="fixed-links">
+          <a id="whiteboardLink" class="link-card hidden" target="_blank" rel="noopener noreferrer"><b>WHITEBOARD</b><span>함께 낙서하는 벽</span></a>
+          <a id="padletLink" class="link-card hidden" target="_blank" rel="noopener noreferrer"><b>PADLET</b><span>오늘의 순간들</span></a>
+        </div>
+        <div id="publicLinks" class="link-grid"></div>
+      </section>
+
+      <section class="queue-section section-block">
+        <div class="section-heading"><span>04 / BAR STATUS</span><h2>지금 바 안에는?</h2></div>
+        <div class="queue-box"><div><span class="tag">GUESTS INSIDE</span><strong id="queuePeople">-명</strong><p id="queueStatus">대기 현황을 불러오는 중입니다.</p></div>
+          <form id="queueForm"><label for="queueCount">현재 인원 제보</label><div class="queue-input"><input id="queueCount" type="number" min="0" max="1000" placeholder="인원수" required><button class="gold-button" type="submit">제보</button></div><p id="queueResult" class="form-result" aria-live="polite"></p></form>
+        </div>
+      </section>
+    </main>
+    <footer><span>PIXEL JAZZ BAR</span><p>THANK YOU FOR STOPPING BY TONIGHT.</p><a href="admin.html">STAFF LOGIN</a></footer>
+  </div>
+</body>
+</html>
